@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
 // Standalone lead-generation funnel: no app shell, no links into the app.
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["600", "700", "800"] });
@@ -31,6 +32,7 @@ export default function EarlyAccessLayout({ children }: { children: React.ReactN
     // removes the double-tap-to-zoom delay on buttons and links.
     <div className={`${jakarta.variable} min-h-dvh overflow-x-clip bg-[#F5F8FD] text-[#001038] antialiased [-webkit-tap-highlight-color:transparent] [-webkit-text-size-adjust:100%] [text-size-adjust:100%] [&_a]:touch-manipulation [&_button]:touch-manipulation [&_.font-display]:font-[family-name:var(--font-jakarta)]`}>
       {children}
+      <Analytics />
     </div>
   );
 }
